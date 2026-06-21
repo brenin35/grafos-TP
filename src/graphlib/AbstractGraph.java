@@ -159,15 +159,15 @@ public abstract class AbstractGraph {
         writer.write("<nodes>\n");
         for (int v = 0; v < numVertices; v++) {
             writer.write("<node id=\"" + v + "\" label=\"" + v
-                    + "\"weight=\"" + vertexWeights[v] + "\" />\n");
+                    + "\" weight=\"" + vertexWeights[v] + "\" />\n");
         }
         writer.write("</nodes>\n");
         writer.write("<edges>\n");
         int edgeId = 0;
         for (int u = 0; u < numVertices; u++) {
             for (int v : getSuccessors(u)) {
-                writer.write("<edge id=\"" + edgeId + "\"source=\"" + u
-                        + "\"target=\"" + v + "\"weight=\"" + getEdgeWeight(u, v) + "\" />\n");
+                writer.write("<edge id=\"" + edgeId + "\" source=\"" + u
+                        + "\" target=\"" + v + "\" weight=\"" + getEdgeWeight(u, v) + "\" />\n");
                 edgeId++;
             }
         }
