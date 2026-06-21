@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{verbatim}
+\usepackage[margin=2.5cm]{geometry}
+
+\AtBeginDocument{\bfseries}
+
+\title{Biblioteca de Grafos - Entrega 01}
+\author{Breno de Oliveira Brandão \\ \small (trabalho individual --- não encontrei grupo) \\[4pt]
+\small Teoria de Grafos e Computabilidade --- PUC Minas}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Descrição}
+
+Biblioteca em Java para criação, manipulação e análise de grafos simples e
+direcionados. Os vértices são identificados por índices inteiros de $0$ a
+\texttt{numVertices - 1}. O grafo é simples (sem laços nem arestas múltiplas)
+e direcionado.
+
+\section{Como executar}
+
+\begin{verbatim}
+javac -d out src/graphlib/*.java src/Demonstracao.java
+java -cp out Demonstracao
+\end{verbatim}
+
+\section{Repositório}
+
+Código-fonte completo disponível em:
+
+\begin{verbatim}
+https://github.com/brenin35/grafos-TP/tree/main
+\end{verbatim}
+
+\end{document}
