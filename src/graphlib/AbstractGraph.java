@@ -1,5 +1,8 @@
 package graphlib;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 
 public abstract class AbstractGraph {
@@ -89,18 +92,50 @@ public abstract class AbstractGraph {
     }
 
     public boolean isConnected() {
-        return true;
+        if (numVertices == 0) {
+            return true;
+        }
+        boolean[] visited = new boolean[numVertices];
+        Deque<Integer> queue = new ArrayDeque<>();
+        queue.add(0);
+        visited[0] = true;
+        int count = 1;
+        while (!queue.isEmpty()) {
+            int current = queue.poll();
+            List<Integer> neighbors = new ArrayList<>();
+            neighbors.addAll(getSuccessors(current));
+            neighbors.addAll(getPredecessors(current));
+            for (int next : neighbors) {
+                if (!visited[next]) {
+                    visited[next] = true;
+                    count++;
+                    queue.add(next);
+                }
+            }
+        }
+        return count == numVertices;
     }
 
     protected void validateVertex(int v) {
-        
+        if (v < 0 || v >= numVertices) {
+            throw new IndexOutOfBoundsException("Vértice inválido: " + v);
+        }
     }
 
     protected void validateEndpoints(int u, int v) {
-
+        validateVertex(u);
+        validateVertex(v);
+        if (u == v) {
+            throw new IllegalArgumentException("Não são permitidos loops: (" + u + ", " + v + ")");
+        }
     }
 
-    protected void validateEdgeExists(int u, int v) {
 
+    protected void validateEdgeExists(int u, int v) {
+        validateVertex(u);
+        validateVertex(v);
+        if (!hasEdge(u, v)) {
+            throw new IllegalStateException("Aresta não existe: (" + u + ", " + v + ")");
+        }
     }
 }
