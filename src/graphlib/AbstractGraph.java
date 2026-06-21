@@ -1,5 +1,10 @@
 package graphlib;
 
+import java.io.IOException;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -137,5 +142,37 @@ public abstract class AbstractGraph {
         if (!hasEdge(u, v)) {
             throw new IllegalStateException("Aresta não existe: (" + u + ", " + v + ")");
         }
+    }
+
+    public void exportToGEPHI(String path) {
+        try (Writer writer = Files.newBufferedWriter(Paths.get(path), StandardCharsets.UTF_8)) {
+            writeGexf(writer);
+        } catch (IOException e) {
+            throw new RuntimeException("Falha ao exportar grafo " + path, e);
+        }
+    }
+
+    private void writeGexf(Writer writer) throws IOException {
+        writer.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
+        writer.write("<gexf xmlns=\"http://gexf.net/1.2\" version=\"1.2\">\n");
+        writer.write("<graph mode=\"static\" defaultedgetype=\"directed\">\n");
+        writer.write("<nodes>\n");
+        for (int v = 0; v < numVertices; v++) {
+            writer.write("<node id=\"" + v + "\" label=\"" + v
+                    + "\"weight=\"" + vertexWeights[v] + "\" />\n");
+        }
+        writer.write("</nodes>\n");
+        writer.write("<edges>\n");
+        int edgeId = 0;
+        for (int u = 0; u < numVertices; u++) {
+            for (int v : getSuccessors(u)) {
+                writer.write("<edge id=\"" + edgeId + "\"source=\"" + u
+                        + "\"target=\"" + v + "\"weight=\"" + getEdgeWeight(u, v) + "\" />\n");
+                edgeId++;
+            }
+        }
+        writer.write("</edges>\n");
+        writer.write("</graph>\n");
+        writer.write("</gexf>\n");
     }
 }
